@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon FBA & AWD Inventory Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="upload-section" id="uploadSection">
+            <h1>Amazon FBA & AWD Inventory Dashboard</h1>
+            <p class="subtitle">Upload your reports to generate a comprehensive inventory analysis</p>
+
+            <div class="instructions">
+                <h3>📋 How to Download Your Reports from Amazon Seller Central</h3>
+
+                <div class="instruction-group">
+                    <h4>🟢 AWD Inventory Report:</h4>
+                    <ol>
+                        <li>Go to <strong>Inventory</strong> in Seller Central</li>
+                        <li>Click on <strong>AWD Inventory</strong></li>
+                        <li>Navigate to <strong>AWD Reports</strong></li>
+                        <li>Select <strong>AWD Inventory Report</strong></li>
+                        <li>Download the CSV file</li>
+                    </ol>
+                </div>
+
+                <div class="instruction-group">
+                    <h4>🔵 FBA Inventory Report:</h4>
+                    <ol>
+                        <li>Go to <strong>Inventory</strong> in Seller Central</li>
+                        <li>Click on <strong>FBA Inventory</strong></li>
+                        <li>Navigate to <strong>FBA Reports</strong></li>
+                        <li>Select <strong>FBA Inventory Report</strong></li>
+                        <li>Download the CSV file</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-box" id="awdBox">
+                    <h3>🟢 Upload AWD Report</h3>
+                    <p>Drag & drop or click to browse</p>
+                    <input type="file" id="awdFile" accept=".csv">
+                    <button class="upload-btn" onclick="document.getElementById('awdFile').click()">
+                        Choose AWD Report
+                    </button>
+                    <div class="file-name" id="awdFileName"></div>
+                </div>
+
+                <div class="upload-box" id="fbaBox">
+                    <h3>🔵 Upload FBA Report</h3>
+                    <p>Drag & drop or click to browse</p>
+                    <input type="file" id="fbaFile" accept=".csv">
+                    <button class="upload-btn" onclick="document.getElementById('fbaFile').click()">
+                        Choose FBA Report
+                    </button>
+                    <div class="file-name" id="fbaFileName"></div>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <button class="generate-btn" id="generateBtn">
+                📊 Generate Dashboard
+            </button>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+            <div class="header">
+                <h1>Amazon Inventory Dashboard</h1>
+                <p id="dashboardDate">FBA & AWD Inventory Overview</p>
+            </div>
+
+            <div class="summary-cards">
+                <div class="card awd">
+                    <h3>Total AWD Inventory</h3>
+                    <div class="value" id="awdTotal">0</div>
+                </div>
+                <div class="card fba">
+                    <h3>Total FBA Available</h3>
+                    <div class="value" id="fbaTotal">0</div>
+                </div>
+                <div class="card total">
+                    <h3>Combined Available</h3>
+                    <div class="value" id="combinedTotal">0</div>
+                </div>
+                <div class="card inbound">
+                    <h3>FBA Inbound</h3>
+                    <div class="value" id="inboundTotal">0</div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>Inventory Distribution by Location</h3>
+                    <canvas id="locationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Products by Total Inventory</h3>
+                    <canvas id="productChart"></canvas>
+                </div>
+            </div>
+
+            <div class="inventory-table">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Product Name</th>
+                                <th>SKU</th>
+                                <th>AWD Units</th>
+                                <th>FBA Available</th>
+                                <th>FBA Inbound</th>
+                                <th>Total Available</th>
+                                <th>Days of Supply</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetDashboard()">
+                🔄 Upload New Reports
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
